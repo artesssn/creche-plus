@@ -50,7 +50,7 @@ npm run dev
 ```
 
 Abra http://localhost:5173. Sem o arquivo `.env`, o app abre em **modo demonstração**: os dados ficam só no navegador e já vêm com as 40 escolas reais de Araxá/MG que têm turma de creche (Censo Escolar/INEP) e uma creche fictícia de exemplo. Nas escolas reais, nome, endereço, telefone e etapas são do INEP; turmas e vagas são ilustrativas.
-- Lado da família: crie uma conta com qualquer e-mail.
+- Lado da família: toque em "Família" (entra como `familia@demo.com`, sem senha, já com filhos, pedido e conversa) ou crie uma conta com qualquer e-mail.
 - Lado da creche: entre com `creche@demo.com` (sem senha). É a direção da "Creche Exemplo (demonstração)", que é fictícia.
 
 ## Ligar o back-end de verdade (Supabase)
