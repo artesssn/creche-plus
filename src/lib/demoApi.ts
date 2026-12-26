@@ -7,8 +7,9 @@ import type {
 } from './types'
 import { CRECHES_ARAXA } from './crechesAraxa'
 
-const CHAVE = 'crecheplus-demo-v3'
+const CHAVE = 'crecheplus-demo-v4'
 export const EMAIL_CRECHE_DEMO = 'creche@demo.com'
+export const EMAIL_FAMILIA_DEMO = 'familia@demo.com'
 
 type Usuario = Perfil & { email: string; senha: string }
 interface Turma { id: string; creche_id: string; nome: string; turno: Turno; idade_min_meses: number; idade_max_meses: number; capacidade: number; ocupadas?: number }
@@ -61,14 +62,15 @@ function semente(): Db {
   }))
   const diretora: Usuario = { id: id(), email: EMAIL_CRECHE_DEMO, senha: '', papel: 'diretor', nome: 'Direção (demonstração)', telefone: null, creche_id: EX }
   const familias: Usuario[] = [
-    { id: id(), email: 'marina@exemplo.com', senha: '', papel: 'responsavel', nome: 'Marina Costa', telefone: '(34) 99111-2233', bairro: 'Centro' },
+    { id: id(), email: EMAIL_FAMILIA_DEMO, senha: '', papel: 'responsavel', nome: 'Marina Costa', telefone: '(34) 99111-2233', bairro: 'Centro', endereco: 'Endereço fictício' },
     { id: id(), email: 'paulo@exemplo.com', senha: '', papel: 'responsavel', nome: 'Paulo Henrique', telefone: '(34) 99222-3344', bairro: 'São Geraldo' },
     { id: id(), email: 'julia@exemplo.com', senha: '', papel: 'responsavel', nome: 'Júlia Ramos', telefone: '(34) 99333-4455', bairro: 'Santa Terezinha' }
   ]
   const criancas: CriancaDb[] = [
     { id: id(), responsavel_id: familias[0].id, nome: 'Davi Costa', data_nascimento: nascMeses(22), cuidados: 'Alergia a leite de vaca — usar fórmula própria.' },
     { id: id(), responsavel_id: familias[1].id, nome: 'Lívia Henrique', data_nascimento: nascMeses(9) },
-    { id: id(), responsavel_id: familias[2].id, nome: 'Theo Ramos', data_nascimento: nascMeses(39), cuidados: 'Precisa de rotina de sono após o almoço.' }
+    { id: id(), responsavel_id: familias[2].id, nome: 'Theo Ramos', data_nascimento: nascMeses(39), cuidados: 'Precisa de rotina de sono após o almoço.' },
+    { id: id(), responsavel_id: familias[0].id, nome: 'Alice Costa', data_nascimento: nascMeses(50) } // sem pedido: para testar
   ]
   const tSol = (nome: string, turno: Turno) => turmas.find(t => t.creche_id === EX && t.nome === nome && t.turno === turno)!
   const sol = (i: number, status: Status, dias: number, turno: Turno, turma: Turma | null, obs?: string): SolDb =>
@@ -90,7 +92,8 @@ function semente(): Db {
   ]
   return {
     usuarios: [diretora, ...familias], sessao: null, creches, turmas, criancas, solicitacoes, eventos,
-    conversas, mensagens, favoritos: [], notificacoes: [
+    conversas, mensagens, favoritos: [{ responsavel_id: familias[0].id, creche_id: EX }], notificacoes: [
+      { id: id(), usuario_id: familias[0].id, titulo: 'Nova mensagem de Creche Exemplo (demonstração)', texto: 'Bom dia, Marina! Temos sim, já estou olhando o pedido do Davi.', link: '/mensagens/' + conversas[0].id, lida: false, criado_em: atras(0, 5) },
       { id: id(), usuario_id: diretora.id, titulo: 'Novo pedido de vaga', texto: 'Davi Costa · turno manhã', link: '/creche/pedidos/' + solicitacoes[0].id, lida: false, criado_em: solicitacoes[0].criado_em }
     ]
   }

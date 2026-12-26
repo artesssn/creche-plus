@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { I } from '../components/ui'
 import { api } from '../lib/api'
-import { EMAIL_CRECHE_DEMO } from '../lib/demoApi'
+import { EMAIL_CRECHE_DEMO, EMAIL_FAMILIA_DEMO } from '../lib/demoApi'
 import { mascaraTelefone } from '../lib/format'
 import { guardarPerfilPendente, useSessao } from '../lib/sessao'
 
@@ -42,6 +42,11 @@ export default function Entrar() {
     })
   }
 
+  function entrarDemo(conta: string) {
+    setEmail(conta); setSenha('')
+    rodar(async () => { await api.entrar(conta, ''); await recarregar() })
+  }
+
   function entrar(e: FormEvent) {
     e.preventDefault()
     rodar(async () => { await api.entrar(email.trim(), senha); await recarregar() })
@@ -65,9 +70,13 @@ export default function Entrar() {
         <p className="sub">{titulos[etapa][1]}</p>
 
         {api.modo === 'demo' && etapa !== 'confirme' && (
-          <div className="aviso azul pequeno">
-            <b>Modo demonstração.</b> Crie uma conta com qualquer e-mail para ver o lado da família.
-            Para ver o lado da creche, entre com <button className="link pequeno" onClick={() => { setEmail(EMAIL_CRECHE_DEMO); setSenha(''); setEtapa('login') }}>{EMAIL_CRECHE_DEMO}</button> (sem senha).
+          <div className="aviso azul pequeno" style={{ display: 'grid', gap: 10 }}>
+            <span><b>Modo demonstração.</b> Entre direto com uma conta pronta (sem senha) ou crie a sua com qualquer e-mail.</span>
+            <div className="botoes">
+              <button className="btn mini" disabled={ocupado} onClick={() => entrarDemo(EMAIL_FAMILIA_DEMO)}><I.filhos />Família</button>
+              <button className="btn mini azul" disabled={ocupado} onClick={() => entrarDemo(EMAIL_CRECHE_DEMO)}><I.casa />Creche</button>
+            </div>
+            <span className="muted pequeno">Família: {EMAIL_FAMILIA_DEMO} · Creche: {EMAIL_CRECHE_DEMO}</span>
           </div>
         )}
         {erro && <div className="erro" role="alert">{erro}</div>}
