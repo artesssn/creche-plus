@@ -9,8 +9,9 @@ type Etapa = 'email' | 'cadastro' | 'login' | 'recuperar' | 'confirme'
 
 export default function Entrar() {
   const { recarregar } = useSessao()
-  const [etapa, setEtapa] = useState<Etapa>('email')
-  const [email, setEmail] = useState('')
+  // no modo demonstração a tela já abre em "Entrar" com o e-mail da família preenchido
+  const [etapa, setEtapa] = useState<Etapa>(api.modo === 'demo' ? 'login' : 'email')
+  const [email, setEmail] = useState(api.modo === 'demo' ? EMAIL_FAMILIA_DEMO : '')
   const [senha, setSenha] = useState('')
   const [d, setD] = useState({ nome: '', telefone: '', bairro: '', endereco: '' })
   const [erro, setErro] = useState<string | null>(null)
@@ -42,11 +43,6 @@ export default function Entrar() {
     })
   }
 
-  function entrarDemo(conta: string) {
-    setEmail(conta); setSenha('')
-    rodar(async () => { await api.entrar(conta, ''); await recarregar() })
-  }
-
   function entrar(e: FormEvent) {
     e.preventDefault()
     rodar(async () => { await api.entrar(email.trim(), senha); await recarregar() })
@@ -70,13 +66,10 @@ export default function Entrar() {
         <p className="sub">{titulos[etapa][1]}</p>
 
         {api.modo === 'demo' && etapa !== 'confirme' && (
-          <div className="aviso azul pequeno" style={{ display: 'grid', gap: 10 }}>
-            <span><b>Modo demonstração.</b> Entre direto com uma conta pronta (sem senha) ou crie a sua com qualquer e-mail.</span>
-            <div className="botoes">
-              <button className="btn mini" disabled={ocupado} onClick={() => entrarDemo(EMAIL_FAMILIA_DEMO)}><I.filhos />Família</button>
-              <button className="btn mini azul" disabled={ocupado} onClick={() => entrarDemo(EMAIL_CRECHE_DEMO)}><I.casa />Creche</button>
-            </div>
-            <span className="muted pequeno">Família: {EMAIL_FAMILIA_DEMO} · Creche: {EMAIL_CRECHE_DEMO}</span>
+          <div className="aviso azul pequeno">
+            <b>Modo demonstração.</b> {etapa === 'login'
+              ? <>O e-mail já está preenchido e não precisa de senha: escolha <b>Família</b> ou <b>Creche</b> e toque em <b>Entrar</b>.</>
+              : <>Quer só testar? <button className="link pequeno" onClick={() => { setEmail(EMAIL_FAMILIA_DEMO); setSenha(''); setErro(null); setEtapa('login') }}>Use uma conta pronta</button>.</>}
           </div>
         )}
         {erro && <div className="erro" role="alert">{erro}</div>}
@@ -106,8 +99,14 @@ export default function Entrar() {
 
         {etapa === 'login' && (
           <form className="form" onSubmit={entrar}>
+            {api.modo === 'demo' && (
+              <div className="escolhas" role="group" aria-label="Conta de demonstração">
+                <button type="button" className="escolha" aria-pressed={email === EMAIL_FAMILIA_DEMO} onClick={() => { setEmail(EMAIL_FAMILIA_DEMO); setSenha('') }}>Família</button>
+                <button type="button" className="escolha" aria-pressed={email === EMAIL_CRECHE_DEMO} onClick={() => { setEmail(EMAIL_CRECHE_DEMO); setSenha('') }}>Creche</button>
+              </div>
+            )}
             <input className="input" type="email" placeholder="email@dominio.com" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} aria-label="E-mail" />
-            <input className="input" type="password" placeholder="Senha" autoComplete="current-password" value={senha} onChange={e => setSenha(e.target.value)} aria-label="Senha" />
+            <input className="input" type="password" placeholder={api.modo === 'demo' && [EMAIL_FAMILIA_DEMO, EMAIL_CRECHE_DEMO].includes(email) ? 'Sem senha na demonstração' : 'Senha'} autoComplete="current-password" value={senha} onChange={e => setSenha(e.target.value)} aria-label="Senha" />
             <button className="btn" disabled={ocupado || !email}>{ocupado ? 'Entrando…' : 'Entrar'}</button>
             <div className="botoes">
               <button type="button" className="link" onClick={() => { setErro(null); setEtapa('recuperar') }}>Esqueci a senha</button>
