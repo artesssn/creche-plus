@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { BotaoSair } from '../Perfil'
-import { Carregando, Folha, I, Topo, useToast } from '../../components/ui'
+import { Carregando, Folha, FotoCreche, I, Topo, useToast } from '../../components/ui'
 import { api } from '../../lib/api'
-import { faixaIdade, TURNO } from '../../lib/format'
+import { faixaIdade, reduzirFoto, TURNO } from '../../lib/format'
 import { useDados, useSessao } from '../../lib/sessao'
 import type { NovaTurma, Turno, TurmaVagas } from '../../lib/types'
 
@@ -90,6 +90,8 @@ export function PerfilCreche() {
     <div className="tela">
       <Topo titulo={c.nome} sub={`${c.bairro} · ${perfil?.nome}`} />
       <div className="conteudo">
+        <FotoDaCreche nome={c.nome} cor={c.cor} url={c.foto_url} />
+
         <div className="cartao form">
           <h2>Informações que as famílias veem</h2>
           {campo('telefone', 'Telefone')}
@@ -101,6 +103,30 @@ export function PerfilCreche() {
         </div>
         <BotaoSair />
       </div>
+    </div>
+  )
+}
+
+function FotoDaCreche({ nome, cor, url }: { nome: string; cor?: string | null; url?: string | null }) {
+  const toast = useToast()
+  const [enviando, setEnviando] = useState(false)
+  async function escolher(e: React.ChangeEvent<HTMLInputElement>) {
+    const arq = e.target.files?.[0]; e.target.value = ''
+    if (!arq) return
+    if (!arq.type.startsWith('image/')) return toast('Escolha um arquivo de imagem (foto).')
+    setEnviando(true)
+    try { await api.enviarFotoCreche(await reduzirFoto(arq)); toast('Foto atualizada! As famílias já veem a nova foto.') }
+    catch (err) { toast((err as Error).message) } finally { setEnviando(false) }
+  }
+  return (
+    <div className="cartao form">
+      <h2>Foto da creche</h2>
+      <div className="foto-envio"><FotoCreche nome={nome} cor={cor} url={url} /></div>
+      <p className="muted pequeno">Use uma foto da fachada ou de um espaço da creche tirada por vocês. Evite fotos em que crianças apareçam.</p>
+      <label className="btn" style={{ cursor: 'pointer' }} aria-disabled={enviando}>
+        {enviando ? 'Enviando…' : url ? 'Trocar foto' : 'Enviar foto'}
+        <input type="file" accept="image/*" onChange={escolher} disabled={enviando} style={{ display: 'none' }} />
+      </label>
     </div>
   )
 }

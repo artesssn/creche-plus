@@ -82,3 +82,17 @@ export function cpfValido(v: string) {
   }
   return dig(9) === +d[9] && dig(10) === +d[10]
 }
+
+/** Links do Google Maps (abrem fora do app; não precisam de chave). */
+export const linkStreetView = (lat: number, lng: number) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`
+export const linkComoChegar = (lat: number, lng: number) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+
+/** Reduz uma foto para no máximo `max` px no maior lado e devolve um JPEG. */
+export async function reduzirFoto(arquivo: File, max = 1200): Promise<Blob> {
+  const img = await createImageBitmap(arquivo)
+  const k = Math.min(1, max / Math.max(img.width, img.height))
+  const cv = document.createElement('canvas')
+  cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k)
+  cv.getContext('2d')!.drawImage(img, 0, 0, cv.width, cv.height)
+  return new Promise((ok, falha) => cv.toBlob(b => b ? ok(b) : falha(new Error('Não foi possível ler a foto')), 'image/jpeg', 0.85))
+}

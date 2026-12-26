@@ -325,6 +325,15 @@ export function criarApiDemo(): Api {
       gravar(db)
     },
 
+    async enviarFotoCreche(foto) {
+      const db = ler(); const cid = minhaCreche(db)
+      if (!cid) throw new Error('Apenas a direção pode trocar a foto')
+      const url = await new Promise<string>((ok, falha) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = falha; r.readAsDataURL(foto) })
+      db.creches.find(c => c.id === cid)!.foto_url = url
+      gravar(db)
+      return url
+    },
+
     async conversas() {
       await espera(); const db = ler(); const u = eu(db)
       return db.conversas.filter(cv => cv.responsavel_id === u.id || (u.papel === 'diretor' && cv.creche_id === u.creche_id))

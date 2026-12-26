@@ -3,7 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Carregando, Folha, FotoCreche, I, Topo, useToast } from '../components/ui'
 import { api } from '../lib/api'
 import { idadeMeses } from '../lib/demoApi'
-import { faixaIdade, idadeTexto, TURNO } from '../lib/format'
+import { faixaIdade, idadeTexto, linkComoChegar, linkStreetView, TURNO } from '../lib/format'
+
+const CHAVE_MAPS = import.meta.env.VITE_GOOGLE_MAPS_KEY as string | undefined
 import { useDados } from '../lib/sessao'
 import type { Turno } from '../lib/types'
 
@@ -39,11 +41,23 @@ export default function CrechePage() {
           {fav ? <I.coracaoCheio /> : <I.coracao />}
         </button>
       } />
-      <div className="foto-grande" style={{ marginTop: 16 }}><FotoCreche nome={c.nome} cor={c.cor} url={c.foto_url} /></div>
+      <div className="foto-grande" style={{ marginTop: 16, position: 'relative' }}>
+        {c.foto_url ? <FotoCreche nome={c.nome} cor={c.cor} url={c.foto_url} />
+          : CHAVE_MAPS && c.lat != null && c.lng != null
+            ? <iframe title={`Fachada da ${c.nome} no Street View`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ border: 0, width: '100%', height: '100%' }}
+                src={`https://www.google.com/maps/embed/v1/streetview?key=${CHAVE_MAPS}&location=${c.lat},${c.lng}&fov=80`} allowFullScreen />
+            : <>
+                <FotoCreche nome={c.nome} cor={c.cor} />
+                {c.lat != null && c.lng != null && (
+                  <a className="selo-foto" href={linkStreetView(c.lat, c.lng)} target="_blank" rel="noopener noreferrer">📷 Ver a fachada real no Street View</a>
+                )}
+              </>}
+      </div>
       <div className="conteudo">
         <div>
           <h2 style={{ fontSize: 22, color: 'var(--navy)' }}>{c.nome}</h2>
           {c.sobre && <p className="muted" style={{ color: 'var(--navy)', marginTop: 4 }}>{c.sobre}</p>}
+          {c.id.startsWith('33333333') && <p className="muted pequeno" style={{ color: 'var(--navy)', marginTop: 4 }}>Nome oficial no Censo Escolar (INEP) · código {c.id.slice(-8)}</p>}
         </div>
 
         <div className="infos">
@@ -74,6 +88,13 @@ export default function CrechePage() {
         {pedidosAqui.length > 0 && (
           <div className="aviso azul">
             Você já tem {pedidosAqui.length === 1 ? 'um pedido' : `${pedidosAqui.length} pedidos`} nesta creche. <Link className="link" to="/pedidos">Acompanhar</Link>
+          </div>
+        )}
+
+        {c.lat != null && c.lng != null && (
+          <div className="botoes">
+            <a className="btn claro mini" href={linkComoChegar(c.lat, c.lng)} target="_blank" rel="noopener noreferrer"><I.local />Como chegar</a>
+            <a className="btn claro mini" href={linkStreetView(c.lat, c.lng)} target="_blank" rel="noopener noreferrer">📷 Ver fachada</a>
           </div>
         )}
 

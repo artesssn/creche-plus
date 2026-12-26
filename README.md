@@ -71,6 +71,13 @@ Abra http://localhost:5173. Sem o arquivo `.env`, o app abre em **modo demonstra
    ```
    O segundo valor é o `id` da creche (veja na tabela `creches`; nas escolas de Araxá ele termina com o código INEP — o exemplo acima é a Dom Pixote). Ao entrar de novo, a pessoa cai no painel da creche.
 
+## Fotos das creches
+
+- **Street View:** cada creche tem o botão "Ver a fachada" (e "Como chegar"), que abre o Google Maps na posição da escola. Não precisa de chave.
+- **Street View dentro do app (opcional):** crie uma chave grátis da **Maps Embed API** no Google Cloud Console (APIs e serviços → Credenciais → Criar chave; restrinja ao seu domínio). Coloque em `VITE_GOOGLE_MAPS_KEY` no `.env` ou nos *Secrets* do GitHub (Settings → Secrets and variables → Actions). A página da creche passa a mostrar a fachada ali mesmo.
+- **Foto própria:** a direção envia a foto no painel (aba **Creche → Foto da creche**). No Supabase ela vai para o bucket público `fotos`, criado pelo `schema.sql`, e cada direção só grava na pasta da própria creche. O app reduz a foto para 1200 px antes de enviar.
+- Não copiamos fotos de sites, redes sociais ou do Google para dentro do app: elas têm dono.
+
 ## Publicar (Vercel)
 
 1. Suba a pasta para um repositório no GitHub.

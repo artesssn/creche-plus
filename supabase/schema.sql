@@ -495,3 +495,17 @@ begin
     alter publication supabase_realtime add table public.mensagens, public.notificacoes, public.solicitacoes;
   end if;
 end $$;
+
+-- ---------- Fotos das creches (Supabase Storage) ----------
+-- Bucket público "fotos"; cada direção só grava na pasta com o id da própria creche.
+do $$
+begin
+  if exists (select 1 from pg_namespace where nspname = 'storage') then
+    insert into storage.buckets (id, name, public) values ('fotos', 'fotos', true) on conflict (id) do nothing;
+    execute $p$create policy "fotos: leitura pública" on storage.objects for select using (bucket_id = 'fotos')$p$;
+    execute $p$create policy "fotos: direção envia" on storage.objects for insert to authenticated
+      with check (bucket_id = 'fotos' and (storage.foldername(name))[1] = public.minha_creche()::text)$p$;
+    execute $p$create policy "fotos: direção troca" on storage.objects for update to authenticated
+      using (bucket_id = 'fotos' and (storage.foldername(name))[1] = public.minha_creche()::text)$p$;
+  end if;
+end $$;

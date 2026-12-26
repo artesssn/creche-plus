@@ -147,6 +147,8 @@ export interface Api {
   salvarTurma(t: NovaTurma): Promise<void>
   removerTurma(id: string): Promise<void>
   atualizarCreche(dados: Partial<Creche>): Promise<void>
+  /** Envia a foto da fachada da creche do diretor logado e devolve a URL. */
+  enviarFotoCreche(foto: Blob): Promise<string>
   // conversas
   conversas(): Promise<Conversa[]>
   abrirConversa(alvo: { crecheId?: string; responsavelId?: string }): Promise<string>

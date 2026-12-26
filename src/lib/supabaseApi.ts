@@ -191,6 +191,18 @@ export function criarApiSupabase(url: string, chave: string): Api {
       erro(error)
     },
 
+    async enviarFotoCreche(foto) {
+      const p = await this.perfilAtual()
+      if (!p?.creche_id) throw new Error('Apenas a direção pode trocar a foto')
+      const caminho = `${p.creche_id}/fachada-${Date.now()}.jpg`
+      const { error } = await sb.storage.from('fotos').upload(caminho, foto, { contentType: 'image/jpeg', upsert: true })
+      erro(error)
+      const url = sb.storage.from('fotos').getPublicUrl(caminho).data.publicUrl
+      const { error: e2 } = await sb.from('creches').update({ foto_url: url }).eq('id', p.creche_id)
+      erro(e2)
+      return url
+    },
+
     async conversas() {
       const { data, error } = await sb.rpc('minhas_conversas')
       erro(error)
