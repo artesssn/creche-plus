@@ -9,6 +9,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false, // registrado em src/main.tsx, com recarga automática
+      workbox: { clientsClaim: true, skipWaiting: true, cleanupOutdatedCaches: true },
       includeAssets: ['favicon.png', 'logo.png', 'mascote.png'],
       manifest: {
         name: 'Creche+',
