@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Carregando, Folha, FotoCreche, I, Topo, useToast } from '../components/ui'
 import { api } from '../lib/api'
 import { idadeMeses } from '../lib/demoApi'
-import { faixaIdade, idadeTexto, linkComoChegar, linkStreetView, TURNO } from '../lib/format'
+import { faixaIdade, idadeTexto, linkComoChegar, linkFotosMaps, linkStreetView, TURNO } from '../lib/format'
 
 const CHAVE_MAPS = import.meta.env.VITE_GOOGLE_MAPS_KEY as string | undefined
 import { useDados } from '../lib/sessao'
@@ -49,7 +49,7 @@ export default function CrechePage() {
             : <>
                 <FotoCreche nome={c.nome} cor={c.cor} />
                 {c.lat != null && c.lng != null && (
-                  <a className="selo-foto" href={linkStreetView(c.lat, c.lng)} target="_blank" rel="noopener noreferrer">📷 Ver a fachada real no Street View</a>
+                  <a className="selo-foto" href={linkFotosMaps(c)} target="_blank" rel="noopener noreferrer">📷 Ver fotos reais no Google Maps</a>
                 )}
               </>}
       </div>
@@ -94,7 +94,7 @@ export default function CrechePage() {
         {c.lat != null && c.lng != null && (
           <div className="botoes">
             <a className="btn claro mini" href={linkComoChegar(c.lat, c.lng)} target="_blank" rel="noopener noreferrer"><I.local />Como chegar</a>
-            <a className="btn claro mini" href={linkStreetView(c.lat, c.lng)} target="_blank" rel="noopener noreferrer">📷 Ver fachada</a>
+            <a className="btn claro mini" href={linkStreetView(c.lat, c.lng)} target="_blank" rel="noopener noreferrer" title="Pode ficar preto em navegadores embutidos; no celular e no Chrome funciona">🧭 Street View</a>
           </div>
         )}
 

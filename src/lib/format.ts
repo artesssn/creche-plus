@@ -86,6 +86,12 @@ export function cpfValido(v: string) {
 /** Links do Google Maps (abrem fora do app; não precisam de chave). */
 export const linkStreetView = (lat: number, lng: number) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`
 export const linkComoChegar = (lat: number, lng: number) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+/** Abre a escola no Google Maps pelo nome e endereço: lá aparecem as fotos publicadas no Google. */
+export const linkFotosMaps = (c: { nome: string; endereco?: string | null; bairro?: string; cidade?: string; uf?: string }) => {
+  const rua = (c.endereco ?? '').split('·')[0].trim()
+  const q = [c.nome, rua && !/fictício/i.test(rua) ? rua : c.bairro, `${c.cidade ?? 'Araxá'} - ${c.uf ?? 'MG'}`].filter(Boolean).join(', ')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+}
 
 /** Reduz uma foto para no máximo `max` px no maior lado e devolve um JPEG. */
 export async function reduzirFoto(arquivo: File, max = 1200): Promise<Blob> {
