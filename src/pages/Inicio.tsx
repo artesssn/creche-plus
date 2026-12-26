@@ -1,19 +1,19 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useLocalizacao } from '../components/Mapa'
+import { useLocalizacao, type StatusLocal } from '../components/Mapa'
 import { BotaoAvisos, FotoCreche, I, StatusTag, Trilha } from '../components/ui'
 import { api } from '../lib/api'
 import { distanciaKm, km } from '../lib/format'
 import { useDados, useSessao } from '../lib/sessao'
 import type { Creche } from '../lib/types'
 
-export function useCreches() {
-  const voce = useLocalizacao()
+export function useCreches(pedirLocalAoAbrir = false) {
+  const { pos: voce, status: statusLocal, pedir: pedirLocal } = useLocalizacao(pedirLocalAoAbrir)
   const { dados, erro } = useDados(() => api.listarCreches())
   const creches = useMemo(() => (dados ?? []).map(c => ({
     ...c, distancia_km: c.lat != null && c.lng != null ? distanciaKm(voce, { lat: c.lat, lng: c.lng! }) : null
-  })).sort((a, b) => (a.distancia_km ?? 99) - (b.distancia_km ?? 99)), [dados, voce])
-  return { creches, carregado: !!dados, erro, voce }
+  })).sort((a, b) => (a.distancia_km ?? 1e9) - (b.distancia_km ?? 1e9)), [dados, voce])
+  return { creches, carregado: !!dados, erro, voce, statusLocal, pedirLocal }
 }
 
 export function filtrar(creches: Creche[], q: string) {
@@ -25,7 +25,7 @@ export function filtrar(creches: Creche[], q: string) {
 export default function Inicio() {
   const { perfil, naoLidas } = useSessao()
   const nav = useNavigate()
-  const { creches, carregado, voce } = useCreches()
+  const { creches, carregado, voce, statusLocal, pedirLocal } = useCreches()
   const { dados: filhos } = useDados(() => api.listarCriancas())
   const { dados: pedidos } = useDados(() => api.minhasSolicitacoes())
   const { dados: favs } = useDados(() => api.favoritos())
@@ -86,7 +86,7 @@ export default function Inicio() {
             {q ? `Resultados (${lista.length})` : soFav ? 'Suas favoritas' : 'Creches por perto'}
             <Link to="/mapa">Ver no mapa</Link>
           </div>
-          {!voce.real && !q && <p className="muted pequeno" style={{ marginTop: -6, marginBottom: 10, color: 'var(--navy)' }}>Permita a localização para ver as distâncias a partir de onde você está.</p>}
+          {!voce.real && !q && <AvisoLocal status={statusLocal} pedir={pedirLocal} />}
           {carregado && lista.length === 0 && <div className="cartao vazio">{soFav ? 'Você ainda não favoritou nenhuma creche.' : 'Nenhuma creche encontrada.'}</div>}
           <div className="grade">
             {lista.map(c => (
@@ -100,5 +100,19 @@ export default function Inicio() {
         </section>
       </div>
     </div>
+  )
+}
+
+export function AvisoLocal({ status, pedir }: { status: StatusLocal; pedir: () => void }) {
+  if (status === 'ok') return null
+  if (status === 'negado') return (
+    <div className="aviso pequeno" style={{ marginBottom: 10 }}>
+      A localização está bloqueada para este site. Para ver as creches ao seu redor, toque no cadeado ao lado do endereço, permita a <b>Localização</b> e recarregue a página.
+    </div>
+  )
+  return (
+    <button className="btn claro mini" style={{ marginBottom: 12 }} disabled={status === 'buscando'} onClick={pedir}>
+      <I.local />{status === 'buscando' ? 'Procurando você…' : status === 'indisponivel' ? 'Não achamos sua localização. Tentar de novo' : 'Usar minha localização'}
+    </button>
   )
 }

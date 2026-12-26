@@ -49,14 +49,14 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:5173. Sem o arquivo `.env`, o app abre em **modo demonstração**: os dados ficam só no navegador e já vêm com 6 creches de exemplo.
+Abra http://localhost:5173. Sem o arquivo `.env`, o app abre em **modo demonstração**: os dados ficam só no navegador e já vêm com 12 creches de exemplo (6 em Araxá/MG e 6 em Boa Vista/RR).
 - Lado da família: crie uma conta com qualquer e-mail.
-- Lado da creche: entre com `creche@demo.com` (sem senha).
+- Lado da creche: entre com `creche@demo.com` (sem senha). É a direção da Creche Raio de Sol, em Araxá.
 
 ## Ligar o back-end de verdade (Supabase)
 
 1. Crie uma conta e um projeto grátis em https://supabase.com.
-2. No projeto, abra **SQL Editor**, cole e rode `supabase/schema.sql`. Depois rode `supabase/seed.sql`, que traz as creches de exemplo (troque pelos dados reais quando tiver).
+2. No projeto, abra **SQL Editor**, cole e rode `supabase/schema.sql`. Depois rode `supabase/seed.sql`, que traz 12 creches de exemplo em Araxá/MG e Boa Vista/RR (troque pelos dados reais quando tiver).
 3. Em **Project Settings → API**, copie a *Project URL* e a *anon public key*.
 4. Copie `.env.example` para `.env` e preencha:
    ```

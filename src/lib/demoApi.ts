@@ -6,7 +6,7 @@ import type {
   Solicitacao, Status, Turno, TurmaVagas
 } from './types'
 
-const CHAVE = 'crecheplus-demo-v1'
+const CHAVE = 'crecheplus-demo-v2'
 export const EMAIL_CRECHE_DEMO = 'creche@demo.com'
 
 type Usuario = Perfil & { email: string; senha: string }
@@ -38,13 +38,21 @@ export function idadeMeses(nasc: string) {
 
 function semente(): Db {
   const C = (n: number) => `11111111-0000-4000-8000-00000000000${n}`
+  const A = (n: number) => `22222222-0000-4000-8000-00000000000${n}`
   const creches: Creche[] = [
     { id: C(1), nome: 'Creche Sol Nascente', bairro: 'Centro', endereco: 'Av. Jaime Brasil, 1200', cidade: 'Boa Vista', uf: 'RR', telefone: '(95) 3200-1001', email: 'solnascente@creche.exemplo', lat: 2.8197, lng: -60.6733, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Berçário ao Maternal II, com parquinho coberto e horta.', cor: '#F2A93B' },
     { id: C(2), nome: 'Creche Pequenos Passos', bairro: 'Mecejana', endereco: 'Rua Coronel Pinto, 455', cidade: 'Boa Vista', uf: 'RR', telefone: '(95) 3200-1002', lat: 2.8105, lng: -60.6870, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Turmas reduzidas e período integral no Maternal.', cor: '#E8574A' },
     { id: C(3), nome: 'Creche Arco-Íris', bairro: 'São Vicente', endereco: 'Rua das Acácias, 88', cidade: 'Boa Vista', uf: 'RR', telefone: '(95) 3200-1003', lat: 2.8031, lng: -60.6712, horario_manha: '7:00 às 11:00', horario_tarde: '13:00 às 17:00', sobre: 'Espaço amplo com brinquedoteca e sala de leitura.', cor: '#7B5CE6' },
     { id: C(4), nome: 'Creche Casinha Feliz', bairro: 'Caimbé', endereco: 'Av. Ataíde Teive, 3100', cidade: 'Boa Vista', uf: 'RR', telefone: '(95) 3200-1004', lat: 2.8302, lng: -60.7015, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Atende do Berçário ao Pré I.', cor: '#2FA37A' },
     { id: C(5), nome: 'Creche Mundo Encantado', bairro: 'Pricumã', endereco: 'Rua Pedro Rodrigues, 210', cidade: 'Boa Vista', uf: 'RR', telefone: '(95) 3200-1005', lat: 2.8195, lng: -60.7108, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 18:00', sobre: 'Alimentação acompanhada por nutricionista.', cor: '#3E8DE0' },
-    { id: C(6), nome: 'Creche Jardim das Flores', bairro: 'Cinturão Verde', endereco: 'Rua Amazonas, 77', cidade: 'Boa Vista', uf: 'RR', telefone: '(95) 3200-1006', lat: 2.8420, lng: -60.6905, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Atividades ao ar livre todos os dias.', cor: '#D9477E' }
+    { id: C(6), nome: 'Creche Jardim das Flores', bairro: 'Cinturão Verde', endereco: 'Rua Amazonas, 77', cidade: 'Boa Vista', uf: 'RR', telefone: '(95) 3200-1006', lat: 2.8420, lng: -60.6905, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Atividades ao ar livre todos os dias.', cor: '#D9477E' },
+    // Araxá/MG — fictícias, para testar perto de casa
+    { id: A(1), nome: 'Creche Raio de Sol', bairro: 'Centro', endereco: 'Rua das Acácias, 140', cidade: 'Araxá', uf: 'MG', telefone: '(34) 3600-2001', lat: -19.5918, lng: -46.9428, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Berçário ao Pré I, a duas quadras da praça central.', cor: '#F2A93B' },
+    { id: A(2), nome: 'Creche Pé de Feijão', bairro: 'São Geraldo', endereco: 'Rua dos Ipês, 52', cidade: 'Araxá', uf: 'MG', telefone: '(34) 3600-2002', lat: -19.5805, lng: -46.9335, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Horta pedagógica e período integral no Maternal.', cor: '#2FA37A' },
+    { id: A(3), nome: 'Creche Cantinho Feliz', bairro: 'Santa Terezinha', endereco: 'Av. das Palmeiras, 900', cidade: 'Araxá', uf: 'MG', telefone: '(34) 3600-2003', lat: -19.6022, lng: -46.9487, horario_manha: '7:00 às 11:00', horario_tarde: '13:00 às 17:00', sobre: 'Brinquedoteca e sala de leitura.', cor: '#7B5CE6' },
+    { id: A(4), nome: 'Creche Pequeno Príncipe', bairro: 'Vila Silvéria', endereco: 'Rua do Cerrado, 315', cidade: 'Araxá', uf: 'MG', telefone: '(34) 3600-2004', lat: -19.5868, lng: -46.9551, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 18:00', sobre: 'Alimentação acompanhada por nutricionista.', cor: '#3E8DE0' },
+    { id: A(5), nome: 'Creche Mundo Colorido', bairro: 'Pão de Açúcar', endereco: 'Rua das Hortênsias, 61', cidade: 'Araxá', uf: 'MG', telefone: '(34) 3600-2005', lat: -19.6071, lng: -46.9318, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Parquinho coberto e atividades ao ar livre.', cor: '#E8574A' },
+    { id: A(6), nome: 'Creche Passinhos', bairro: 'Urciano Lemos', endereco: 'Rua Girassol, 28', cidade: 'Araxá', uf: 'MG', telefone: '(34) 3600-2006', lat: -19.5772, lng: -46.9462, horario_manha: '7:00 às 11:30', horario_tarde: '13:00 às 17:30', sobre: 'Turmas pequenas do Berçário ao Maternal II.', cor: '#D9477E' }
   ]
   const modelos: [string, number, number, Turno, number][] = [
     ['Berçário', 0, 17, 'integral', 12], ['Maternal I', 18, 35, 'manha', 18], ['Maternal I', 18, 35, 'tarde', 18],
@@ -52,23 +60,23 @@ function semente(): Db {
   ]
   const turmas: Turma[] = []
   for (const c of creches) for (const [nome, mi, ma, turno, cap] of modelos) {
-    if (c.id === C(3) && nome === 'Pré I') continue
+    if ((c.id === C(3) || c.id === A(6)) && nome === 'Pré I') continue
     turmas.push({ id: id(), creche_id: c.id, nome, idade_min_meses: mi, idade_max_meses: ma, turno, capacidade: cap })
   }
-  const diretora: Usuario = { id: id(), email: EMAIL_CRECHE_DEMO, senha: '', papel: 'diretor', nome: 'Helena Hills', telefone: '(95) 3200-1001', creche_id: C(1) }
+  const diretora: Usuario = { id: id(), email: EMAIL_CRECHE_DEMO, senha: '', papel: 'diretor', nome: 'Helena Hills', telefone: '(34) 3600-2001', creche_id: A(1) }
   const familias: Usuario[] = [
-    { id: id(), email: 'marina@exemplo.com', senha: '', papel: 'responsavel', nome: 'Marina Costa', telefone: '(95) 99111-2233', bairro: 'Centro' },
-    { id: id(), email: 'paulo@exemplo.com', senha: '', papel: 'responsavel', nome: 'Paulo Henrique', telefone: '(95) 99222-3344', bairro: 'São Pedro' },
-    { id: id(), email: 'julia@exemplo.com', senha: '', papel: 'responsavel', nome: 'Júlia Ramos', telefone: '(95) 99333-4455', bairro: 'Aparecida' }
+    { id: id(), email: 'marina@exemplo.com', senha: '', papel: 'responsavel', nome: 'Marina Costa', telefone: '(34) 99111-2233', bairro: 'Centro' },
+    { id: id(), email: 'paulo@exemplo.com', senha: '', papel: 'responsavel', nome: 'Paulo Henrique', telefone: '(34) 99222-3344', bairro: 'São Geraldo' },
+    { id: id(), email: 'julia@exemplo.com', senha: '', papel: 'responsavel', nome: 'Júlia Ramos', telefone: '(34) 99333-4455', bairro: 'Santa Terezinha' }
   ]
   const criancas: CriancaDb[] = [
     { id: id(), responsavel_id: familias[0].id, nome: 'Davi Costa', data_nascimento: nascMeses(22), cuidados: 'Alergia a leite de vaca — usar fórmula própria.' },
     { id: id(), responsavel_id: familias[1].id, nome: 'Lívia Henrique', data_nascimento: nascMeses(9) },
     { id: id(), responsavel_id: familias[2].id, nome: 'Theo Ramos', data_nascimento: nascMeses(39), cuidados: 'Precisa de rotina de sono após o almoço.' }
   ]
-  const tSol = (nome: string, turno: Turno) => turmas.find(t => t.creche_id === C(1) && t.nome === nome && t.turno === turno)!
+  const tSol = (nome: string, turno: Turno) => turmas.find(t => t.creche_id === A(1) && t.nome === nome && t.turno === turno)!
   const sol = (i: number, status: Status, dias: number, turno: Turno, turma: Turma | null, obs?: string): SolDb =>
-    ({ id: id(), crianca_id: criancas[i].id, creche_id: C(1), turma_id: turma?.id ?? null, turno_preferido: turno, observacao: obs ?? null, status, ultima_nota: null, criado_em: atras(dias), atualizado_em: atras(dias) })
+    ({ id: id(), crianca_id: criancas[i].id, creche_id: A(1), turma_id: turma?.id ?? null, turno_preferido: turno, observacao: obs ?? null, status, ultima_nota: null, criado_em: atras(dias), atualizado_em: atras(dias) })
   const solicitacoes = [
     sol(0, 'enviada', 1, 'manha', null, 'Trabalho à tarde, a manhã seria ideal.'),
     sol(1, 'em_analise', 3, 'integral', null),
@@ -84,14 +92,14 @@ function semente(): Db {
   for (const c of creches) for (const [nome, turno, n] of ocupacao) {
     const t = turmas.find(x => x.creche_id === c.id && x.nome === nome && x.turno === turno)
     if (!t) continue
-    const extra = c.id === C(1) ? 0 : (c.nome.length % 5) - 3
+    const extra = c.id === A(1) ? 0 : (c.nome.length % 5) - 3
     for (let k = 0; k < Math.min(t.capacidade, Math.max(n + extra, 0)); k++) {
       const cr: CriancaDb = { id: id(), responsavel_id: 'matriculas-antigas', nome: 'Aluno', data_nascimento: nascMeses(t.idade_min_meses + 1) }
       criancas.push(cr)
       solicitacoes.push({ id: id(), crianca_id: cr.id, creche_id: c.id, turma_id: t.id, turno_preferido: turno, observacao: null, status: 'matriculada', ultima_nota: null, criado_em: atras(200), atualizado_em: atras(200) })
     }
   }
-  const conversas = [{ id: id(), creche_id: C(1), responsavel_id: familias[0].id, ultima_em: atras(0, 5) }]
+  const conversas = [{ id: id(), creche_id: A(1), responsavel_id: familias[0].id, ultima_em: atras(0, 5) }]
   const mensagens: Mensagem[] = [
     { id: id(), conversa_id: conversas[0].id, autor_id: familias[0].id, texto: 'Bom dia! Ainda tem vaga no Maternal I de manhã?', criado_em: atras(0, 6), lida_em: atras(0, 5) },
     { id: id(), conversa_id: conversas[0].id, autor_id: diretora.id, texto: 'Bom dia, Marina! Temos sim, já estou olhando o pedido do Davi.', criado_em: atras(0, 5), lida_em: atras(0, 5) }
