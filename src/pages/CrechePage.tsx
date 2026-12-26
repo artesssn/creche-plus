@@ -54,11 +54,13 @@ export default function CrechePage() {
           {c.horario_manha && <div className="info"><span>Manhã</span><b>{c.horario_manha}</b></div>}
           {c.horario_tarde && <div className="info"><span>Tarde</span><b>{c.horario_tarde}</b></div>}
           {c.telefone && <a className="info" href={`tel:${c.telefone.replace(/\D/g, '')}`}><span>Telefone</span><b>{c.telefone}</b></a>}
+          {c.email && <div className="info"><span>E-mail</span><b style={{ wordBreak: 'break-all' }}>{c.email}</b></div>}
         </div>
 
         <section className="cartao">
           <h2 style={{ marginBottom: 4 }}>Turmas e vagas</h2>
           <p className="muted pequeno">Vagas = capacidade da turma menos as crianças já matriculadas.</p>
+          {api.modo === 'demo' && <p className="muted pequeno" style={{ marginTop: 4 }}><b>Demonstração:</b> turmas e vagas são ilustrativas.{c.id.startsWith('33333333') ? ' Nome, endereço, telefone e etapas vêm do Censo Escolar (INEP).' : ''}</p>}
           {c.turmas.map(t => (
             <div key={t.turma_id} className="turma">
               <b>{t.nome} · {TURNO[t.turno]}</b>

@@ -36,7 +36,7 @@ export default function MapaPage() {
             ? `${lista.length} creche${lista.length === 1 ? '' : 's'} a até ${RAIO_PERTO_KM} km de você`
             : `${lista.length} creches`} · toque em um pino para ver detalhes
         </p>
-        {voce.real && !semNenhumaPerto && (
+        {voce.real && !semNenhumaPerto && perto.length < creches.length && (
           <div className="escolhas" style={{ marginTop: 10 }}>
             <button className="escolha" aria-pressed={!verTodas} onClick={() => { setVerTodas(false); setSel(null) }}>Perto de mim</button>
             <button className="escolha" aria-pressed={verTodas} onClick={() => { setVerTodas(true); setSel(null) }}>Todas</button>

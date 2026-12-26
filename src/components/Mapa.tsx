@@ -78,6 +78,8 @@ export function Mapa({ creches, selecionada, aoSelecionar, voce, centralizar = 0
       maxZoom: 19, attribution: '&copy; OpenStreetMap'
     }).addTo(mapa.current)
     camada.current = L.layerGroup().addTo(mapa.current)
+    const marcarZoom = () => { const m = mapa.current; if (m) m.getContainer().classList.toggle('zoom-longe', m.getZoom() < 16) }
+    mapa.current.on('zoomend', marcarZoom); marcarZoom()
     const ro = new ResizeObserver(() => mapa.current?.invalidateSize())
     ro.observe(div.current)
     return () => { ro.disconnect(); mapa.current?.remove(); mapa.current = null }
@@ -91,7 +93,9 @@ export function Mapa({ creches, selecionada, aoSelecionar, voce, centralizar = 0
     for (const c of creches) {
       if (c.lat == null || c.lng == null) continue
       const ativo = c.id === selecionada
-      const html = `<div class="pino${ativo ? ' ativo' : ''}">🏠 ${ativo ? c.nome : c.nome.replace(/^Creche /, '')}</div>`
+      const curto = c.nome.replace(/^(Creche|CEMEI|CMEI|Escola Municipal( Infantil| de Educação Infantil)?|Escola Infantil|Colégio) /, '')
+      const nome = (ativo ? c.nome : curto).replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`)
+      const html = `<div class="pino${ativo ? ' ativo' : ''}"><span class="pino-ic">🏠</span><span class="pino-nome">${nome}</span></div>`
       L.marker([c.lat, c.lng], { icon: L.divIcon({ html, className: '', iconSize: [0, 0] }), zIndexOffset: ativo ? 1000 : 0, title: c.nome, keyboard: true })
         .on('click', () => aoSelecionar?.(c.id)).addTo(g)
     }

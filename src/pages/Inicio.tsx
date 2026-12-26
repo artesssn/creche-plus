@@ -31,6 +31,7 @@ export default function Inicio() {
   const { dados: favs } = useDados(() => api.favoritos())
   const [q, setQ] = useState('')
   const [soFav, setSoFav] = useState(false)
+  const [todas, setTodas] = useState(false)
 
   const lista = filtrar(soFav ? creches.filter(c => favs?.includes(c.id)) : creches, q)
   const ativos = (pedidos ?? []).filter(p => !['recusada', 'cancelada'].includes(p.status)).slice(0, 2)
@@ -89,7 +90,7 @@ export default function Inicio() {
           {!voce.real && !q && <AvisoLocal status={statusLocal} pedir={pedirLocal} />}
           {carregado && lista.length === 0 && <div className="cartao vazio">{soFav ? 'Você ainda não favoritou nenhuma creche.' : 'Nenhuma creche encontrada.'}</div>}
           <div className="grade">
-            {lista.map(c => (
+            {(todas || q || soFav ? lista : lista.slice(0, 9)).map(c => (
               <button key={c.id} className="grade-item" style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }} onClick={() => nav(`/creches/${c.id}`)}>
                 <div className="foto"><FotoCreche nome={c.nome} cor={c.cor} url={c.foto_url} /></div>
                 <span>{c.nome.replace(/^Creche /, '')}</span>
@@ -97,6 +98,9 @@ export default function Inicio() {
               </button>
             ))}
           </div>
+          {!todas && !q && !soFav && lista.length > 9 && (
+            <button className="btn claro" style={{ marginTop: 14 }} onClick={() => setTodas(true)}>Ver todas as {lista.length} creches</button>
+          )}
         </section>
       </div>
     </div>

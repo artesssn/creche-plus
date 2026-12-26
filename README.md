@@ -49,14 +49,14 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:5173. Sem o arquivo `.env`, o app abre em **modo demonstração**: os dados ficam só no navegador e já vêm com 12 creches de exemplo (6 em Araxá/MG e 6 em Boa Vista/RR).
+Abra http://localhost:5173. Sem o arquivo `.env`, o app abre em **modo demonstração**: os dados ficam só no navegador e já vêm com as 40 escolas reais de Araxá/MG que têm turma de creche (Censo Escolar/INEP) e uma creche fictícia de exemplo. Nas escolas reais, nome, endereço, telefone e etapas são do INEP; turmas e vagas são ilustrativas.
 - Lado da família: crie uma conta com qualquer e-mail.
-- Lado da creche: entre com `creche@demo.com` (sem senha). É a direção da Creche Raio de Sol, em Araxá.
+- Lado da creche: entre com `creche@demo.com` (sem senha). É a direção da "Creche Exemplo (demonstração)", que é fictícia.
 
 ## Ligar o back-end de verdade (Supabase)
 
 1. Crie uma conta e um projeto grátis em https://supabase.com.
-2. No projeto, abra **SQL Editor**, cole e rode `supabase/schema.sql`. Depois rode `supabase/seed.sql`, que traz 12 creches de exemplo em Araxá/MG e Boa Vista/RR (troque pelos dados reais quando tiver).
+2. No projeto, abra **SQL Editor**, cole e rode `supabase/schema.sql`. Depois rode `supabase/seed.sql`, que cadastra as 40 escolas de Araxá com creche (dados públicos do INEP) e as turmas de cada uma com capacidade 0. Cada creche ajusta a capacidade no painel "Turmas" quando entrar.
 3. Em **Project Settings → API**, copie a *Project URL* e a *anon public key*.
 4. Copie `.env.example` para `.env` e preencha:
    ```
@@ -67,9 +67,9 @@ Abra http://localhost:5173. Sem o arquivo `.env`, o app abre em **modo demonstra
 6. (Opcional) Login com Google: **Authentication → Providers → Google**. Lá você informa o Client ID e o Secret criados no Google Cloud Console.
 7. **Criar um diretor de creche:** a pessoa cria a conta normalmente pelo app. Depois, no SQL Editor:
    ```sql
-   select definir_diretor('email.da.diretora@exemplo.com', '11111111-0000-4000-8000-000000000001');
+   select definir_diretor('email.da.diretora@exemplo.com', '33333333-0000-4000-8000-000031166120');
    ```
-   O segundo valor é o `id` da creche (veja na tabela `creches`). Ao entrar de novo, a pessoa cai no painel da creche.
+   O segundo valor é o `id` da creche (veja na tabela `creches`; nas escolas de Araxá ele termina com o código INEP — o exemplo acima é a Dom Pixote). Ao entrar de novo, a pessoa cai no painel da creche.
 
 ## Publicar (Vercel)
 
